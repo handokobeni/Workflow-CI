@@ -1,0 +1,11 @@
+name: heart-failure-ci
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      n_estimators: {type: int, default: 300}
+      max_depth: {type: int, default: 5}
+      dataset: {type: str, default: "heart_preprocessing.csv"}
+    command: "python modelling.py {n_estimators} {max_depth} {dataset}"
