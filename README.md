@@ -27,7 +27,7 @@ Repo GitHub → **Settings → Secrets and variables → Actions → New reposit
 2. `mlflow run MLProject --env-manager=local` → latih model, simpan run.
 3. Ambil `run_id` terbaru dari `mlruns/0/`.
 4. `mlflow models build-docker --model-uri runs:/$RUN_ID/model --name heart-failure-cc`.
-5. Login Docker Hub → tag → **push** `handokobeni/heart-failure-cc:latest`.
+5. Login Docker Hub → tag → **push** `handoko78/heart-failure-cc:latest`.
 
 ## Cara uji lokal (opsional, butuh Docker)
 ```bash
@@ -39,5 +39,5 @@ docker run -p 5005:8080 heart-failure-cc   # uji endpoint /invocations
 ```
 
 ## Setelah CI hijau
-- Cek image muncul di Docker Hub: `https://hub.docker.com/r/handokobeni/heart-failure-cc`.
+- Cek image muncul di Docker Hub: `https://hub.docker.com/r/handoko78/heart-failure-cc`.
 - Simpan tautan Docker Hub itu (dibutuhkan sebagai bukti Advance + dipakai di Kriteria 4).
