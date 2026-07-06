@@ -7,6 +7,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write          # agar bisa commit artefak mlruns kembali ke repo
+
 env:
   CSV_URL: "MLProject/heart_preprocessing.csv"
   TARGET_VAR: "HeartDisease"
@@ -41,6 +44,16 @@ jobs:
           RUN_ID=$(ls -td mlruns/0/*/ | head -n 1 | cut -d'/' -f3)
           echo "RUN_ID=$RUN_ID" >> $GITHUB_ENV
           echo "Latest run_id: $RUN_ID"
+
+      - name: Save mlruns artifacts to repo
+        env:
+          GH_ACTOR: ${{ github.actor }}
+        run: |
+          git config --global user.name "$GH_ACTOR"
+          git config --global user.email "$GH_ACTOR@users.noreply.github.com"
+          git add -f mlruns/
+          git commit -m "auto: save mlruns artifacts [skip ci]" || echo "No changes to commit"
+          git push
 
       - name: Build Docker image from model
         run: |
