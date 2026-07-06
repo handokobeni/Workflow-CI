@@ -1,0 +1,45 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.0
+mlflow_version: 2.19.0
+model_size_bytes: 1358342
+model_uuid: c60156ccf60e47bba8156c7444e8c63b
+run_id: 96bf6f8034dc47d69746617716f85ea1
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "num__Age", "required": true}, {"type": "double",
+    "name": "num__RestingBP", "required": true}, {"type": "double", "name": "num__Cholesterol",
+    "required": true}, {"type": "double", "name": "num__FastingBS", "required": true},
+    {"type": "double", "name": "num__MaxHR", "required": true}, {"type": "double",
+    "name": "num__Oldpeak", "required": true}, {"type": "double", "name": "cat__Sex_F",
+    "required": true}, {"type": "double", "name": "cat__Sex_M", "required": true},
+    {"type": "double", "name": "cat__ChestPainType_ASY", "required": true}, {"type":
+    "double", "name": "cat__ChestPainType_ATA", "required": true}, {"type": "double",
+    "name": "cat__ChestPainType_NAP", "required": true}, {"type": "double", "name":
+    "cat__ChestPainType_TA", "required": true}, {"type": "double", "name": "cat__RestingECG_LVH",
+    "required": true}, {"type": "double", "name": "cat__RestingECG_Normal", "required":
+    true}, {"type": "double", "name": "cat__RestingECG_ST", "required": true}, {"type":
+    "double", "name": "cat__ExerciseAngina_N", "required": true}, {"type": "double",
+    "name": "cat__ExerciseAngina_Y", "required": true}, {"type": "double", "name":
+    "cat__ST_Slope_Down", "required": true}, {"type": "double", "name": "cat__ST_Slope_Flat",
+    "required": true}, {"type": "double", "name": "cat__ST_Slope_Up", "required":
+    true}]'
+  outputs: '[{"type": "long", "required": true}]'
+  params: null
+utc_time_created: '2026-07-06 00:59:54.629527'
